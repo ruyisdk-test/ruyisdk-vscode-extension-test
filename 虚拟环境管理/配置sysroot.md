@@ -1,18 +1,19 @@
-# 配置sysroot
+# 配置 sysroot
 
 ## 操作步骤
 
-1. 图形化界面点击右侧加号创建虚拟环境
-2. 在上方选项栏中进行选择工具链等并填写相关参数
-3. 选择sysroot来源，创建虚拟环境
+1. 进入创建虚拟环境向导，配置 sysroot 来源。
+2. 分别选择 Copy 和 Symlink，使用同一个 headers 目录。
+3. 创建环境后修改原目录文件，检查 sysroot 文件内容。
 
 ## 预期结果
 
-通过不同选项能够正常处理sysroot，创建虚拟环境。
+Copy 保留原始副本，Symlink 跟随源文件变化，两个环境均创建成功。
 
-## 实际结果
+## 测试结果
 
-通过不同选项能够正常处理sysroot，创建虚拟环境。
+成功。Copy 和 Symlink 两种方式均返回创建成功；修改源文件后 Copy 内容仍为 original，Symlink 内容为 changed。
 
-![alt text](0.48sysroot.png)
+[测试记录 VENV-SYSROOT](https://github.com/qingwan12138/ruyisdk-vscode-tests/actions/runs/51733416994)
 
+![sysroot 环境创建完成](img/0.1.9-beta.1-VENV-SYSROOT.png)

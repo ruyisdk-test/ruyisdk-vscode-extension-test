@@ -1,13 +1,18 @@
 # sysroot 配置输入非法字符
 
 ## 操作步骤
-1. 图形化界面点击右侧加号创建虚拟环境
-2. 在上方选项栏中进行选择工具链等并填写相关参数
-3. 配置sysroot，创建虚拟环境
+
+1. 打开创建虚拟环境向导。
+2. 在 sysroot 路径输入不存在的非法路径。
 
 ## 预期结果
-输入非法字符无法正常配置sysroot，创建虚拟环境。
 
-## 实际结果
-输入非法字符能够无法配置sysroot，创建虚拟环境。
+拒绝无效路径，不允许继续创建虚拟环境。
 
+## 测试结果
+
+成功。输入无效路径后提示 Please enter a path that exists，不能继续。
+
+[测试记录 VENV-02](https://github.com/qingwan12138/ruyisdk-vscode-tests/actions/runs/51733416994)
+
+![无效路径提示](img/invalid.png)
